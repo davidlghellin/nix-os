@@ -89,6 +89,7 @@
     "tooltip-format": "Historial de portapapeles"
   },
   "custom/lock": {
+    "align": 0.5,
     "format": "",
     "tooltip": true,
     "tooltip-format": "Bloquear pantalla",

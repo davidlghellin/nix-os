@@ -2,7 +2,7 @@
   description = "NixOS de wizord: hades (portátil) + korriban (server) + hoth (padres) + emulador (rpi3)";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
   };
 

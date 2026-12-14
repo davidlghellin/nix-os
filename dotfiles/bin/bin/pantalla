@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Apaga o enciende las pantallas pidiéndoselo al compositor que esté corriendo.
 #
-# Hace falta porque hypridle lo arrancan LOS DOS compositores (exec-once en
-# hyprland.conf, spawn-at-startup en config.kdl) pero comparten un solo
+# Hace falta porque hypridle lo arrancan LOS DOS compositores (hl.on("hyprland.start") en
+# hyprland.lua, spawn-at-startup en config.kdl) pero comparten un solo
 # hypridle.conf, que apagaba la pantalla con `hyprctl dispatch dpms`. Eso solo
 # habla por el socket de Hyprland: bajo niri no hacía nada y la pantalla se
 # quedaba encendida para siempre.
@@ -20,7 +20,8 @@ esac
 
 # Hyprland: hyprctl solo responde si hay una instancia viva.
 if command -v hyprctl >/dev/null 2>&1 && hyprctl version >/dev/null 2>&1; then
-  exec hyprctl dispatch dpms "$accion"
+  # Hyprland >= 0.57: dispatch recibe Lua.
+  exec hyprctl dispatch "hl.dsp.dpms({ action = \"$accion\" })"
 fi
 
 # Niri: acciones propias, no acepta "dpms off" como argumento.

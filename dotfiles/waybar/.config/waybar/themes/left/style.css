@@ -124,3 +124,12 @@ tooltip label {
   font-size: 14px;
   color: #367bd0;
 }
+
+/* Iconos sueltos (campana, candado, apagar): la caja medía lo que el glifo y
+ * quedaban pegados a la izquierda; con el ancho de la barra (32px) y
+ * "align": 0.5 en su módulo quedan centrados. */
+#custom-notifications,
+#custom-lock,
+#custom-exit {
+  min-width: 32px;
+}
