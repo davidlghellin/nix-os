@@ -48,6 +48,7 @@
 
     // Power Menu
     "custom/exit": {
+        "align": 0.5,
         "format": "",
         "tooltip-format": "Powermenu",
         // $HOME y no /home/wizord: los dotfiles se enlazan con stow al home de

@@ -43,8 +43,8 @@
     "enable-bar-scroll": true,
     "smooth-scrolling-threshold": 1,
 
-    "on-scroll-up": "hyprctl dispatch workspace e-1",
-    "on-scroll-down": "hyprctl dispatch workspace e+1",
+    "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
+    "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'",
 
     "persistent-workspaces": {
       "1": [],
@@ -109,6 +109,7 @@
   },
   "custom/notifications": {
     "format": "{}",
+    "align": 0.5,
     "exec": "bash -lc '[[ \"$(swaync-client -D 2>/dev/null)\" == \"true\" ]] && echo \"🔕\" || echo \"🔔\"'",
     "interval": 1,
     "tooltip": false,

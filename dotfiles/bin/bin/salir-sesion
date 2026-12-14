@@ -10,7 +10,8 @@ set -uo pipefail
 
 # Hyprland: hyprctl solo responde si hay una instancia viva.
 if command -v hyprctl >/dev/null 2>&1 && hyprctl version >/dev/null 2>&1; then
-  exec hyprctl dispatch exit
+  # Hyprland >= 0.57: dispatch recibe Lua.
+  exec hyprctl dispatch 'hl.dsp.exit()'
 fi
 
 # Niri: idem con niri msg.

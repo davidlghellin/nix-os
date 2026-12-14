@@ -49,7 +49,7 @@
   environment.systemPackages = with pkgs; [
     # unstable.brave             # retirado de nixpkgs; mismos navegadores que desktop.nix, de unstable
     unstable.librewolf
-    libreoffice-still
+    libreoffice
     hunspellDicts.es_ES          # corrector de LibreOffice en español
     vlc
     atril                        # PDF

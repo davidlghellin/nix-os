@@ -5,7 +5,7 @@
 ## Se importa solo en máquinas con pantalla (p.ej. el portátil hades).
 ##############################################################################
 let
-  # Mismo cursor en el login y en la sesión (hyprland.conf pide este tema).
+  # Mismo cursor en el login y en la sesión (hyprland.lua pide este tema).
   cursorTheme = "Bibata-Modern-Ice";
   cursorSize = 24;
 
@@ -62,7 +62,6 @@ in
     enable = true;
     theme = "bgrt";  # Tema minimalista con logo del fabricante
   };
-  boot.initrd.systemd.enable = true;  # Necesario para Plymouth
 
   ##########################################################################
   ## Hardware
@@ -112,7 +111,6 @@ in
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true;
   };
 
   ##########################################################################
@@ -341,8 +339,8 @@ in
 
   qt = {
     enable = true;
-    platformTheme = "gtk2";
-    style = "gtk2";
+    platformTheme = "gnome";
+    style = "adwaita-dark";
   };
 
   ##########################################################################
@@ -358,10 +356,12 @@ in
   ##########################################################################
   ## Rust (auto-fix rustup si está roto)
   ##########################################################################
+  # runuser del store (no /run/wrappers/bin/su) para que al cambiar de versión
+  # no se mezcle el su viejo con los módulos PAM nuevos.
   system.activationScripts.rustup-check = ''
-    if ! /run/wrappers/bin/su ${usuario} -c "${pkgs.rustup}/bin/rustup show active-toolchain" &>/dev/null; then
+    if ! ${pkgs.util-linux}/bin/runuser -u ${usuario} -- ${pkgs.rustup}/bin/rustup show active-toolchain &>/dev/null; then
       echo "Rustup sin default configurado, configurando nightly..."
-      /run/wrappers/bin/su ${usuario} -c "${pkgs.rustup}/bin/rustup default nightly" || true
+      ${pkgs.util-linux}/bin/runuser -u ${usuario} -- ${pkgs.rustup}/bin/rustup default nightly || true
     fi
   '';
 
@@ -381,7 +381,6 @@ in
     hyprshot
     hyprlock
     hypridle
-    hyprpanel
     awww
     nwg-look
     brightnessctl
@@ -436,7 +435,6 @@ in
 
     ## Apps
     qalculate-gtk  # Calculadora para scratchpad
-    libreoffice-qt6-fresh
     calibre
     thunar
     thunar-volman
@@ -446,7 +444,7 @@ in
     ## Temas (Catppuccin Mocha)
     catppuccin-gtk
     catppuccin-cursors.mochaBlue
-    bibata-cursors               # Bibata-Modern-Ice, el que pide hyprland.conf
+    bibata-cursors               # Bibata-Modern-Ice, el que pide hyprland.lua
     tela-icon-theme
     colloid-icon-theme
     numix-icon-theme

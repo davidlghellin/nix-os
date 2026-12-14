@@ -59,25 +59,15 @@ while IFS=$'\t' read -r linea exe; do
   existe_bin "$exe" || mal "niri L$linea: '$exe' no existe"
 done < <(sort -u -k2 /tmp/.chk_niri)
 
-# --- hyprland: exec-once y binds con exec ---
+# --- hyprland: exec_cmd del autostart y de los binds (hyprland.lua) ---
 python3 - <<'PY' > /tmp/.chk_hypr 2>/dev/null
 import re
-txt = open('dotfiles/hypr/.config/hypr/hyprland.conf').read()
-variables = {'$' + m.group(1): m.group(2).strip()
-             for m in re.finditer(r'^\s*\$(\w+)\s*=\s*(.+?)\s*$', txt, re.M)}
-for m in re.finditer(r'^\s*(exec-once|bind[lset]*)\s*=\s*(.+)$', txt, re.M):
+txt = open('dotfiles/hypr/.config/hypr/hyprland.lua').read()
+# local terminal = "kitty"  ->  hl.exec_cmd(terminal)
+variables = dict(re.findall(r'^\s*local\s+(\w+)\s*=\s*"([^"]*)"', txt, re.M))
+for m in re.finditer(r'exec_cmd\(\s*(\[\[(.*?)\]\]|"((?:[^"\\]|\\.)*)"|(\w+))', txt, re.S):
     linea = txt[:m.start()].count('\n') + 1
-    cuerpo = m.group(2)
-    if m.group(1) == 'exec-once':
-        cmd = cuerpo
-    else:
-        partes = [p.strip() for p in cuerpo.split(',')]
-        if len(partes) < 3 or partes[2] != 'exec':
-            continue
-        cmd = ','.join(partes[3:]).strip()
-    cmd = re.sub(r'^\[.*?\]\s*', '', cmd).split('#')[0].strip()
-    for k, v in variables.items():
-        cmd = cmd.replace(k, v)
+    cmd = m.group(2) or m.group(3) or variables.get(m.group(4) or '', '')
     tok = re.findall(r'[a-zA-Z0-9_./~$-]+', cmd)
     if tok:
         print(f'{linea}\t{tok[0]}')
